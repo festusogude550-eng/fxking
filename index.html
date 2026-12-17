@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FX KING TRADING HUB</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0a0f1e;color:#fff;padding-bottom:110px}
+.top{background:#111a33;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{font-weight:900;font-size:20px;color:#ffd700}.logo span{color:#fff}
+.badge{background:#ffd700;color:#000;padding:5px 10px;border-radius:20px;font-weight:700;font-size:12px}
+.page{display:none;padding:15px;padding-bottom:110px}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#ffd700,#ff8c00);color:#000;padding:20px;border-radius:15px}
+.hero h1{font-size:26px}.hero p{margin:8px 0}
+.btn{background:#ffd700;color:#000;border:0;padding:12px 16px;border-radius:10px;font-weight:800;width:100%;margin:6px 0;cursor:pointer}
+.btn2{background:#fff;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;width:100%;margin:6px 0;cursor:pointer}
+.btn-green{background:#25D366;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:800;width:100%;margin:6px 0;cursor:pointer}
+.btn-red{background:#ff3b30;color:#fff;border:0;padding:13px;border-radius:10px;font-weight:800;width:100%;margin:6px 0;cursor:pointer}
+.card{background:#16203f;padding:15px;border-radius:15px;margin:12px 0}
+.card h3{color:#ffd700;margin-bottom:8px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0f1730;color:#fff}
+label{font-size:13px;color:#ccc}
+.lock{color:#ff5a5a}.free{color:#00ff88}
+.qbox{background:#0f1730;padding:15px;border-radius:12px;margin:10px 0}
+.opt{background:#1e2a4a;padding:11px;border-radius:10px;margin:6px 0;cursor:pointer;border:1px solid #333}
+.explain{background:#fff3cd;color:#000;padding:12px;border-radius:10px;margin-top:10px;display:none}
+.scorebox{background:#ffd700;color:#000;padding:20px;border-radius:15px;text-align:center;margin:15px 0}
+.scorebox b{font-size:32px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0d142b;display:flex;justify-content:space-around;align-items:center;padding:12px 0 18px 0;border-top:1px solid #2a3555;z-index:9999;height:70px}
+.bottom button{background:none;border:0;color:#8a94b0;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom button.active{color:#ffd700;font-weight:800}
+.bottom button span{font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #333;text-align:left}
+.hidden{display:none!important}
+.paybox{background:#fff;color:#000;padding:15px;border-radius:12px;margin:10px 0}
+.popup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:10000;display:none;align-items:flex-end;justify-content:center}
+.popup.show{display:flex}
+.popup-box{background:#fff;color:#000;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;padding-bottom:30px;max-height:90vh;overflow-y:auto}
+.popup-box h2{font-size:20px;margin-bottom:5px}
+.copy-row{display:flex;gap:8px;align-items:center;background:#f1f1f1;padding:10px;border-radius:10px;margin:6px 0}
+.copy-row b{flex:1}
+.copy-btn{background:#111a33;color:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+.step{font-weight:800;color:#ff8c00;margin-top:12px}
+.close-btn{background:#eee;border:0;padding:10px;width:100%;border-radius:10px;margin-top:10px;cursor:pointer;font-weight:700}
+.toolbtn{background:#1e2a4a;color:#fff;border:1px solid #333;padding:9px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;margin:3px}
+.toolbtn.active{background:#ffd700;color:#000}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">FX KING <span>TRADING HUB</span></div><div class="badge" id="myCodeBadge">CODE: ...</div></div>
+
+<div id="page-home" class="page active">
+<div class="hero"><h1>Learn Forex. Earn. Go Live.</h1><p>5 Sets • 100 Questions • Real TradingView Chart • Real Mentor</p><button class="btn2" onclick="showPage('lessons')">Start Learning FREE →</button><button class="btn2" onclick="showPage('chart')">Open Real TradingView Chart 📈</button></div>
+<div class="card"><h3>How It Works</h3><p>1. SET 1 FREE<br>2. SET 2 FREE<br>3. Real TradingView Chart - FREE, Unlimited Tools, Fullscreen Zoom<br>4. Pay Only <b>N300 ONCE</b> - Unlock SET 3 + SET 4 + SET 5<br>5. Finish SET 5 - Unlock Go Live With Mentor N5000<br>6. Refer friends - Earn 40% when they pay N300</p></div>
+<div class="card"><h3>Your Progress</h3><p id="homeProgress">0 / 100 Questions Done</p><button class="btn" onclick="showPage('lessons')">Continue Learning</button></div>
+<div class="card"><h3>Demo Account Balance</h3><p style="font-size:24px;font-weight:900;color:#00ff88" id="homeBalance">$10,000.00</p><button class="btn" onclick="showPage('chart')">Go To Demo Chart</button></div>
+<div class="card"><h3>Refer & Earn 40%</h3><p>SET 3-5 = N300 = N120 per person. 10 people = N1200<br>No pay for FREE SET 1 / SET 2 or clicks. Only when friend pays N300.</p><button class="btn" onclick="showPage('referral')">Get My Referral Link</button></div>
+</div>
+
+<div id="page-lessons" class="page">
+<h2>Lessons - 5 Sets</h2>
+<div class="card"><h3>SET 1 - Basics <span class="free">FREE</span></h3><p>20 Questions • Forex Foundation</p><button class="btn" onclick="startSet(1)">Start SET 1 FREE</button></div>
+<div class="card"><h3>SET 2 - Charts & Candles <span class="free">FREE</span></h3><p>20 Questions • Now FREE for everyone</p><button class="btn" onclick="startSet(2)">Start SET 2 FREE</button></div>
+<div class="card"><h3>SET 3 - Strategy & Risk - N300</h3><p id="set3Status">Locked - Need Code</p><p style="font-size:13px;color:#00ff88">Pay N300 ONCE, you get SET 3 + SET 4 + SET 5</p><button class="btn" id="unlockBtn3" onclick="openPayPopup(3)">Unlock SET 3 + 4 + 5 - N300</button><button class="btn2 hidden" id="startBtn3" onclick="startSet(3)">Start SET 3 →</button></div>
+<div class="card"><h3>SET 4 - Advanced Trading</h3><p id="set4Status">Locked - Need Code</p><p style="font-size:13px;color:#00ff88">FREE with N300 - No extra pay</p><button class="btn" id="unlockBtn4" onclick="openPayPopup(4)">Unlock SET 3 + 4 + 5 - N300</button><button class="btn2 hidden" id="startBtn4" onclick="startSet(4)">Start SET 4 →</button></div>
+<div class="card"><h3>SET 5 - Master Trader</h3><p id="set5Status">Locked - Need Code</p><p style="font-size:13px;color:#00ff88">FREE with N300 - No extra pay</p><button class="btn" id="unlockBtn5" onclick="openPayPopup(5)">Unlock SET 3 + 4 + 5 - N300</button><button class="btn2 hidden" id="startBtn5" onclick="startSet(5)">Start SET 5 →</button></div>
+<div id="quizArea"></div>
+</div>
+
+<div id="page-chart" class="page">
+<h2 style="display:flex;justify-content:space-between;align-items:center">Real TradingView Chart <span style="font-size:11px;background:#00ff88;color:#000;padding:4px 8px;border-radius:10px">LIVE • REAL TV</span></h2>
+<div class="card" style="padding:10px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div><b id="chartPairName" style="font-size:18px">EUR/USD</b> <span style="font-size:12px;color:#888"> • Real TradingView • Demo Below</span></div>
+<div style="text-align:right"><b id="pairPrice" style="font-size:22px">1.0850</b><br><span id="pairChange" style="font-size:12px;color:#00ff88">▲ +0.00%</span></div>
+</div>
+<div style="display:flex;gap:5px;margin:10px 0;flex-wrap:wrap">
+<select id="pairSelect" onchange="changePair()" style="flex:1;min-width:120px;margin:0"><option value="EUR/USD">EUR/USD</option><option value="GBP/USD">GBP/USD</option><option value="USD/JPY">USD/JPY</option><option value="XAU/USD">XAU/USD - Gold</option><option value="BTC/USD">BTC/USD - Bitcoin</option><option value="GBP/JPY">GBP/JPY</option><option value="USD/CHF">USD/CHF</option><option value="AUD/USD">AUD/USD</option><option value="EUR/GBP">EUR/GBP</option></select>
+<button class="btn" style="padding:10px;margin:0;flex:1" onclick="toggleFullscreenChart()">⛶ FULLSCREEN - Zoom Fully</button>
+</div>
+<p style="font-size:12px;color:#00ff88;margin-bottom:6px">✅ REAL TradingView. Tap FULLSCREEN to zoom fully. Then pinch with 2 fingers to zoom in/out, drag to pan. Left toolbar = ALL tools.</p>
+<div id="chartWrap" style="position:relative;background:#131722;border-radius:12px;overflow:hidden;border:1px solid #2a2e39">
+<div style="display:flex;gap:4px;padding:6px;background:#131722;flex-wrap:wrap">
+<button class="toolbtn" onclick="zoomTV(1)">＋ Zoom In</button>
+<button class="toolbtn" onclick="zoomTV(-1)">－ Zoom Out</button>
+<button class="toolbtn" onclick="resetTVZoom()">↺ Reset Zoom</button>
+<button class="toolbtn" onclick="toggleFullscreenChart()" style="background:#ffd700;color:#000">⛶ Fullscreen</button>
+<span style="font-size:11px;color:#888;align-self:center">Tip: Turn phone sideways (landscape) for bigger chart + full zoom</span>
+</div>
+<div id="tradingview_chart" style="height:450px;width:100%"></div>
+<button id="exitFullscreenBtn" onclick="toggleFullscreenChart()" style="display:none;position:absolute;top:10px;right:10px;z-index:99999;background:#ff3b30;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:800">✕ Close Fullscreen</button>
+</div>
+<p style="font-size:11px;color:#888;margin-top:6px">In Fullscreen: Use 2 fingers to pinch zoom, 1 finger to drag/pan, double-tap to zoom. Top toolbar = Timeframe, Left toolbar = All tools.</p>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn-green" onclick="placeTrade('BUY')">BUY ▲ <span id="buyPrice" style="font-size:11px;opacity:0.8"></span></button><button class="btn-red" onclick="placeTrade('SELL')">SELL ▼ <span id="sellPrice" style="font-size:11px;opacity:0.8"></span></button></div>
+<p style="font-size:12px">Lot Size: <select id="lotSelect"><option>0.01</option><option>0.05</option><option>0.10</option><option>0.50</option><option>1.00</option></select></p>
+</div>
+<div class="card"><h3>Demo Account</h3><p>Balance: <b id="demoBalance" style="color:#00ff88;font-size:20px">$10,000.00</b></p><p>Equity: <b id="demoEquity">$10,000.00</b> | Floating: <b id="demoFloat">$0.00</b></p><div style="display:flex;gap:8px"><button class="btn" onclick="demoDeposit()">Deposit Demo +</button><button class="btn2" onclick="demoWithdraw()">Withdraw Demo -</button></div><p style="font-size:12px;color:#ccc">This is DEMO money for practice only. Not real money. Chart is real TradingView, trading is demo.</p></div>
+<div class="card"><h3>Open Trades</h3><div id="openTrades">No open trades yet. Tap BUY or SELL to practice.</div></div>
+<div class="card" style="border:1px solid #ffd700"><h3>📜 Trade History - All Closed Trades</h3><p style="font-size:12px;color:#ccc">Every trade you close is saved here. See your wins and losses.</p><div style="display:flex;gap:6px;margin:8px 0"><button class="btn" style="padding:8px" onclick="clearHistory()">Clear History</button><button class="btn2" style="padding:8px" onclick="showHistoryStats()">Show My Stats</button></div><div id="tradeHistory">No closed trades yet. Close a trade to see it here.</div><p id="historyStats" style="font-size:13px;margin-top:8px;font-weight:700"></p></div>
+<div class="card" style="border:2px solid #ffd700"><h3>🎓 How To Use Real TradingView Tools</h3><p><b>Left Toolbar:</b> All drawing tools - Trendline, Fib, Rectangle, Text, Magnet.<br><br><b>Top Toolbar:</b> Timeframes 1m to 1M, Zoom, Candle / Line / Heikin Ashi.<br><br><b>Indicators:</b> Tap "Indicators" on top of chart, search RSI, MACD, Moving Average, Bollinger.<br><br><b>Fibonacci:</b> Click Fib tool on left, drag from HIGH to LOW. Watch 50% and 61.8% - price often reverses there.<br><br><b>Pro Tip:</b> Draw Support at bottom, Resistance at top. Buy near Support, Sell near Resistance.</p></div>
+</div>
+
+<div id="page-referral" class="page">
+<h2>Refer & Earn 40%</h2>
+<div class="card"><h3>Your Referral Link</h3><p id="myLink">Loading...</p><button class="btn" onclick="copyLink()">Copy Link</button><p style="font-size:13px;margin-top:8px">Earn 40% ONLY when friend pays N300. N300 = N120 per person, 10 people = N1200. No pay for FREE SET 1 / SET 2 or clicks.</p></div>
+<div class="card"><h3>Referral Withdrawal Form</h3><p>Fill this to receive your referral money. Agent will confirm on WhatsApp.</p>
+<label>Full Name</label><input id="rName" placeholder="Your Full Name">
+<label>Bank Name (Any Bank)</label><input id="rBank" placeholder="e.g. PalmPay, GTBank, Access, Opay">
+<label>Account Number</label><input id="rAccNo" placeholder="10-digit Account Number">
+<label>Account Name</label><input id="rAccName" placeholder="Name on Account">
+<label>PalmPay Number (Optional)</label><input id="rPalm" placeholder="Optional">
+<label>How Many Friends Paid?</label><input id="rCount" placeholder="e.g. 5">
+<button class="btn" onclick="sendReferral()">Send To Agent On WhatsApp</button>
+</div>
+</div>
+
+<div id="page-leaderboard" class="page">
+<h2>Leaderboard</h2>
+<div class="card"><table><tr><th>Rank</th><th>Name</th><th>Referrals</th><th>Earned</th></tr><tr><td>1</td><td>King David</td><td>24</td><td>N2,880</td></tr><tr><td>2</td><td>Queen Ada</td><td>18</td><td>N2,160</td></tr><tr><td>3</td><td>Prince Tobi</td><td>15</td><td>N1,800</td></tr><tr><td>4</td><td>Miss Faith</td><td>11</td><td>N1,320</td></tr><tr><td>5</td><td>You</td><td id="lbCount">0</td><td id="lbEarn">N0</td></tr></table></div>
+</div>
+
+<div id="page-cert" class="page">
+<h2>Certificate</h2>
+<div class="card" style="text-align:center;border:2px solid #ffd700"><h3 style="font-size:22px">FX KING TRADING HUB</h3><p>Certificate of Completion</p><h2 id="certName">Your Name</h2><p id="certScore">Complete all 5 Sets to unlock</p><p>Master Trader - 100 Questions Completed</p><button class="btn" onclick="downloadCert()">Download Certificate</button></div>
+</div>
+
+<div id="page-golive" class="page">
+<h2>Go Live With Mentor</h2>
+<div id="goliveLocked" class="card"><h3 class="lock">🔒 Locked</h3><p>Finish SET 5 to unlock Go Live With Mentor. Mentor teaches directly live, real charts, real trades, gain more experience.</p></div>
+<div id="goliveUnlocked" class="card hidden"><h3 style="color:#00ff88">Unlocked! Mentor Live Session</h3><p>Mentor teaches directly live, real charts, real trades, gain more experience.</p><p><b>Price: N5000</b></p><button class="btn" onclick="openPayPopup(99)">Pay For Go Live - N5000</button><input id="goliveCode" placeholder="Enter Code"><button class="btn" onclick="unlockGoLive()">Unlock Go Live</button><div id="goliveContent" class="hidden"><p>✅ Welcome to Live! Agent will contact you on WhatsApp 2349114743272 to schedule your live session.</p><button class="btn" onclick="contactAgent('Go Live Session')">Contact Agent For Live Link</button></div></div>
+</div>
+
+<div id="page-progress" class="page">
+<h2>My Progress</h2><div class="card"><p id="progressText">0 / 100 Done</p><p>SET 1: <span id="p1">0/20</span><br>SET 2: <span id="p2">0/20</span><br>SET 3: <span id="p3">0/20</span><br>SET 4: <span id="p4">0/20</span><br>SET 5: <span id="p5">0/20</span></p></div>
+</div>
+
+<div id="page-profile" class="page">
+<h2>My Profile</h2><div class="card"><label>Your Name</label><input id="profName" placeholder="Enter Your Name"><label>Your Referral Code</label><input id="profCode" readonly><button class="btn" onclick="saveProfile()">Save Profile</button></div>
+<div class="card"><h3>Payment - Unlock SET 3+4+5</h3><div class="paybox"><b>Pay N300 ONCE</b> - You get SET 3 + SET 4 + SET 5<br>PALMPAY <b>9114743272</b> - OGUDE VICTOR AZUBUIKE<br>Step 3: Receive CODE between 10 to 15 minutes from agent on WhatsApp <b>2349114743272</b></div><button class="btn" onclick="contactAgent('I want to pay N300 for SET 3-5')">I Have Paid - Contact Agent</button></div>
+</div>
+
+<div id="payPopup" class="popup" onclick="if(event.target==this)closePayPopup()">
+<div class="popup-box">
+<h2 id="popupTitle">Unlock SET 3+4+5 - N300</h2>
+<p style="color:#666;font-size:13px">Follow 3 steps below. It is very easy.</p>
+<p class="step">STEP 1: COPY ACCOUNT - PAY N300</p>
+<p>Bank: <b>PALMPAY</b></p>
+<div class="copy-row"><b>9114743272</b><button class="copy-btn" onclick="copyText('9114743272','Account Number')">Copy</button></div>
+<div class="copy-row"><b>OGUDE VICTOR AZUBUIKE</b><button class="copy-btn" onclick="copyText('OGUDE VICTOR AZUBUIKE','Account Name')">Copy</button></div>
+<p style="font-size:13px">Paste it in your PalmPay / Bank app and pay <b id="popupPrice">N300</b>. Keep your receipt / screenshot.</p>
+<p class="step">STEP 2: SEND SCREENSHOT ON WHATSAPP</p>
+<p style="font-size:13px">Tap the green button, send your payment screenshot to agent.</p>
+<button class="btn-green" onclick="sendPaymentScreenshot()">📲 I Have Paid - Send Screenshot On WhatsApp</button>
+<p class="step">STEP 3: ENTER CODE - AGENT SENDS IN 10-15 MINS</p>
+<p style="font-size:13px">Agent will send you CODE on WhatsApp between 10 to 15 minutes. Enter it here:</p>
+<input id="popupCodeInput" placeholder="Enter Code" style="background:#f1f1f1;color:#000">
+<button class="btn" onclick="submitPopupCode()">Unlock Now With Code</button>
+<button class="close-btn" onclick="closePayPopup()">Close</button>
+</div>
+</div>
+
+<div class="bottom">
+<button class="active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+<button onclick="showPage('lessons',this)"><span>📚</span>Lessons</button>
+<button onclick="showPage('chart',this)"><span>📈</span>Chart</button>
+<button onclick="showPage('referral',this)"><span>💰</span>Referral</button>
+<button onclick="showPage('golive',this)"><span>📡</span>Go Live</button>
+<button onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+  </div>
+  <script>
+let myCode = localStorage.getItem('fxking_mycode') || ('KING-' + Math.floor(1000+Math.random()*9000));
+localStorage.setItem('fxking_mycode', myCode);
+let unlocked = JSON.parse(localStorage.getItem('fxking_unlocked')||'{"1":true,"2":true}');
+let scores = JSON.parse(localStorage.getItem('fxking_scores')||'{}');
+let currentSet=1, qIndex=0, setScore=0, currentPaySet=3, currentOptions=[], currentCorrect=0;
+let demoBalance = parseFloat(localStorage.getItem('fxking_demo_bal')||'10000');
+let demoTrades = JSON.parse(localStorage.getItem('fxking_demo_trades')||'[]');
+let tradeHistory = JSON.parse(localStorage.getItem('fxking_trade_history')||'[]');
+let chartPrices={ "EUR/USD":1.0850, "GBP/USD":1.2750, "USD/JPY":149.50, "XAU/USD":2650, "BTC/USD":97500, "GBP/JPY":192.50, "USD/CHF":0.8850, "AUD/USD":0.6550, "EUR/GBP":0.8550 };
+let currentPair="EUR/USD";
+const SET1=[
+{q:"What is Forex?",o:["Buying food","Trading foreign currencies","Selling clothes","Mining crypto"],a:1,e:"Forex is trading one currency for another, like USD to NGN."},
+{q:"What does EUR/USD mean?",o:["Euro plus Dollar","Europe money","Euro vs US Dollar","US bank"],a:2,e:"EUR is base, USD is quote."},
+{q:"What is a pip?",o:["A fruit","A coin","A broker","Smallest price move"],a:3,e:"Pip is the smallest price movement in Forex."},
+{q:"What is leverage?",o:["Borrowed money to trade bigger","A type of chart","A bank","A coin"],a:0,e:"Leverage lets you control bigger trade with small money, but risk is higher."},
+{q:"What is a broker?",o:["A teacher","Company that connects you to market","A bank only","A trader"],a:1,e:"Broker gives you platform to buy and sell."},
+{q:"What is Buy / Long?",o:["Expect price to fall","Close account","Expect price to go up","Sell house"],a:2,e:"Buy means you think price will rise."},
+{q:"What is Sell / Short?",o:["Buy more","Hold forever","Deposit","Expect price to go down"],a:3,e:"Sell means you think price will fall."},
+{q:"What is Stop Loss?",o:["Auto close to limit loss","Auto profit","Deposit limit","Chart type"],a:0,e:"Stop Loss protects you from losing too much."},
+{q:"What is Take Profit?",o:["Auto loss","Auto close to lock profit","Withdraw","Deposit"],a:1,e:"Take Profit closes trade when you reach your target."},
+{q:"What is a candlestick?",o:["A candle at home","A coin","Chart showing open, high, low, close","A broker fee"],a:2,e:"Candlestick shows price movement in a time period."},
+{q:"What is spread?",o:["A food","A bank charge","A chart","Difference between buy and sell price"],a:3,e:"Spread is broker fee, difference between Bid and Ask."},
+{q:"What is margin?",o:["Money needed to open trade","Profit","Loss","Bonus"],a:0,e:"Margin is deposit to open and keep a trade."},
+{q:"What is lot size 0.01?",o:["Biggest trade","Smallest trade size","1000 dollars","No trade"],a:1,e:"0.01 lot is micro lot, safest for beginners."},
+{q:"When is Forex market open?",o:["Only Sunday","Only morning","24 hours Monday to Friday","Once a month"],a:2,e:"Forex is 24h Mon-Fri, closed on weekends."},
+{q:"What is Demo Account?",o:["Real money account","Bank account","Savings","Practice with fake money"],a:3,e:"Demo lets you practice without risk."},
+{q:"What is Risk Management?",o:["Protecting your money","Risking all","Gambling","Borrowing"],a:0,e:"Risk management means never risk all your money in one trade."},
+{q:"What is 1% risk rule?",o:["Risk 100%","Risk only 1% per trade","Risk 50%","No risk"],a:1,e:"Good traders risk only 1-2% per trade."},
+{q:"What is trend?",o:["A fashion","A coin","General direction of price","A broker"],a:2,e:"Trend can be up, down or sideways."},
+{q:"What is support?",o:["Help desk","Bank","Resistance","Price level where price stops falling"],a:3,e:"Support is floor where buyers come in."},
+{q:"What is resistance?",o:["Price level where price stops rising","Help desk","Bank","Support"],a:0,e:"Resistance is ceiling where sellers come in."}
+];
+const SET2=[
+{q:"What does a green candle mean?",o:["Price fell","Price closed higher than opened","No movement","Market closed"],a:1,e:"Green = buyers won, price went up."},
+{q:"What does a red candle mean?",o:["Price rose","Market closed","Price closed lower than opened","Profit"],a:2,e:"Red = sellers won, price went down."},
+{q:"What is a Doji candle?",o:["Big candle","No candle","Long trend","Open and close almost same"],a:3,e:"Doji shows indecision, market is confused."},
+{q:"What is a hammer candle?",o:["Reversal signal after downtrend","A tool","Big loss","No signal"],a:0,e:"Hammer shows buyers fighting back."},
+{q:"What is timeframe H1?",o:["1 minute","1 hour per candle","1 day","1 week"],a:1,e:"H1 means each candle = 1 hour."},
+{q:"What is timeframe M15?",o:["15 hours","15 days","15 minutes per candle","15 pips"],a:2,e:"M15 = 15 minutes per candle."},
+{q:"What is a trendline?",o:["A road","A bank line","A coin","Line connecting highs or lows"],a:3,e:"Trendline shows direction visually."},
+{q:"What is Moving Average?",o:["Average price over time","Moving house","Fast trade","Bank"],a:0,e:"Moving Average smooths price to see trend."},
+{q:"What is RSI?",o:["A broker","Tool to see overbought / oversold","A coin","A bank"],a:1,e:"RSI above 70 = overbought, below 30 = oversold."},
+{q:"What is MACD?",o:["A coin","A bank","Trend and momentum indicator","A chart type"],a:2,e:"MACD shows trend change and momentum."},
+{q:"What is Bollinger Bands?",o:["A band music","A broker","A coin","Volatility indicator"],a:3,e:"Bands expand when volatile, shrink when calm."},
+{q:"What is higher high?",o:["New high above previous high - uptrend","Lower price","Sideways","No trend"],a:0,e:"Higher highs = uptrend is strong."},
+{q:"What is lower low?",o:["Higher price","New low below previous low - downtrend","Sideways","No trend"],a:1,e:"Lower lows = downtrend is strong."},
+{q:"What is breakout?",o:["Market closes","No trade","Price breaks support or resistance","Profit"],a:2,e:"Breakout means price escaped a level."},
+{q:"What is fake breakout?",o:["Real breakout","No breakout","Profit","Price breaks then returns"],a:3,e:"Fake breakout traps traders, wait for confirmation."},
+{q:"What is wick / shadow?",o:["Thin line showing high-low","A candle light","A broker","A coin"],a:0,e:"Wick shows highest and lowest price reached."},
+{q:"What is body of candle?",o:["Whole candle","Between open and close","Wick only","No body"],a:1,e:"Body shows open to close range."},
+{q:"What is Engulfing pattern?",o:["Small candle","No pattern","One candle covers previous candle","Trend"],a:2,e:"Engulfing can signal reversal."},
+{q:"What is Pin Bar?",o:["Long body","No wick","Trend","Long wick, small body - reversal"],a:3,e:"Pin Bar shows rejection of a level."},
+{q:"Why wait for candle close?",o:["To confirm signal, avoid fake","To waste time","No reason","To lose"],a:0,e:"Never enter before candle closes, it can change."}
+];
+  </script>
+  <script>
+const SET3=[
+{q:"What is a trading strategy?",o:["Gambling","Clear rules for entry and exit","Random trade","Copying"],a:1,e:"Strategy = rules, not feelings."},
+{q:"What is risk to reward 1:2?",o:["Risk 2 to win 1","Risk all","Risk 1 to win 2","No risk"],a:2,e:"1:2 means if you lose you lose 1, if you win you win 2."},
+{q:"What is scalping?",o:["Long trades","No trade","Holding months","Quick small trades"],a:3,e:"Scalping = many quick trades for small profit."},
+{q:"What is day trading?",o:["Open and close same day","Hold weeks","Hold years","No trade"],a:0,e:"Day trader closes all trades before sleeping."},
+{q:"What is swing trading?",o:["Hold minutes","Hold days to weeks","Hold seconds","No trade"],a:1,e:"Swing holds for bigger moves."},
+{q:"What is position trading?",o:["Hold minutes","Scalp","Hold weeks to months","Day trade"],a:2,e:"Position trading is long term."},
+{q:"What is lot 0.01 risk on $100 account?",o:["Very risky","No risk","Gambling","Safest, low risk"],a:3,e:"Small lot protects small account."},
+{q:"What is overtrading?",o:["Trading too much from emotion","Trading once","Good habit","Strategy"],a:0,e:"Overtrading kills accounts."},
+{q:"What is revenge trading?",o:["Good strategy","Trading to recover loss quickly","Patient trading","No trading"],a:1,e:"Revenge trading leads to bigger loss. Stop and rest."},
+{q:"What is trading journal?",o:["Diary of food","Bank book","Record of all trades","No need"],a:2,e:"Journal helps you learn from mistakes."},
+{q:"What is confirmation?",o:["First signal only","No signal","Luck","Second signal before entry"],a:3,e:"Always wait for confirmation, don't rush."},
+{q:"What is entry point?",o:["Where you open trade","Where you close","Where you deposit","Where you withdraw"],a:0,e:"Entry is where you start."},
+{q:"What is exit point?",o:["Where you open","Where you close trade","Where you deposit","Where you login"],a:1,e:"Exit is where you end."},
+{q:"What is news trading risk?",o:["No risk","Safe","High volatility, price jumps fast","Slow"],a:2,e:"News can spike price both ways."},
+{q:"What is NFP?",o:["A broker","A coin","A bank","US jobs news, high impact"],a:3,e:"NFP moves USD pairs strongly."},
+{q:"What is interest rate news?",o:["Central bank decision affects currency","No effect","Only banks","Only stocks"],a:0,e:"Higher rate can make currency stronger."},
+{q:"Why use 2% max risk?",o:["To lose fast","To survive losing streak","To gamble","No reason"],a:1,e:"Even 10 losses in row, you still have money."},
+{q:"What is discipline?",o:["Trading anyhow","No plan","Following plan even when emotional","Luck"],a:2,e:"Discipline separates winners from losers."},
+{q:"What is FOMO?",o:["Good feeling","Strategy","Profit","Fear of missing out, leads to bad entry"],a:3,e:"FOMO makes you enter late. Wait for next setup."},
+{q:"What is best time to trade London session?",o:["Morning 8am-12pm GMT","Midnight","Weekend","No time"],a:0,e:"London session has high volume."}
+];
+const SET4=[
+{q:"What is liquidity?",o:["A drink","How easy to buy/sell without big move","A bank","A coin"],a:1,e:"High liquidity = easy entry and exit."},
+{q:"What is slippage?",o:["No difference","Profit","Entry price different from expected","Loss only"],a:2,e:"Slippage happens in fast markets."},
+{q:"What is swap / overnight fee?",o:["Deposit fee","Withdraw fee","No fee","Fee for holding overnight"],a:3,e:"Holding overnight can cost or pay swap."},
+{q:"What is correlation?",o:["How pairs move together","No relation","Bank","Broker"],a:0,e:"EUR/USD and GBP/USD often move together."},
+{q:"What is divergence?",o:["Agreement","Price and indicator disagree - reversal warning","No signal","Trend"],a:1,e:"Divergence warns trend may weaken."},
+{q:"What is Fibonacci retracement?",o:["A coin","A bank","Tool to find pullback levels","A broker"],a:2,e:"Fib levels: 38.2%, 50%, 61.8% are key."},
+{q:"What is supply zone?",o:["Area buyers strong","No zone","Bank","Area where sellers are strong"],a:3,e:"Supply = sellers push price down."},
+{q:"What is demand zone?",o:["Area where buyers are strong","Area sellers strong","No zone","Bank"],a:0,e:"Demand = buyers push price up."},
+{q:"What is order block?",o:["A block of wood","Last candle before big move","A bank","A coin"],a:1,e:"Order blocks show where big traders entered."},
+{q:"What is fair value gap?",o:["No gap","Profit","Gap where price moved fast, may fill","Loss"],a:2,e:"Price often returns to fill gap."},
+{q:"What is market structure break?",o:["No change","Sideways","No trend","Trend changes direction"],a:3,e:"Break of structure = trend shift."},
+{q:"What is liquidity grab?",o:["Price hunts stop losses then reverses","Real breakout","No move","Profit"],a:0,e:"Smart money grabs liquidity before real move."},
+{q:"What is session high/low?",o:["Daily close","Highest/lowest of trading session","Weekly close","No high"],a:1,e:"Session levels are key for day traders."},
+{q:"What is gold XAU/USD?",o:["Gold coin","A stock","Gold vs US Dollar","A bank"],a:2,e:"XAU/USD is very volatile, trade small."},
+{q:"What is US30 / NAS100?",o:["Forex pairs","Crypto","Banks","US stock indices"],a:3,e:"Indices move with US market."},
+{q:"What is hedging?",o:["Opening opposite trade to reduce risk","Gambling","No risk","Profit only"],a:0,e:"Hedging reduces risk but also profit."},
+{q:"What is drawdown?",o:["Profit","Drop from peak to low of account","Deposit","Bonus"],a:1,e:"Drawdown shows how much you lost from top."},
+{q:"What is equity?",o:["Balance only","Deposit only","Balance + floating profit/loss","Profit only"],a:2,e:"Equity is your real current value."},
+{q:"What is margin call?",o:["Call from bank","Profit call","No warning","Warning you have low margin"],a:3,e:"Margin call means close trades or deposit."},
+{q:"What is backtesting?",o:["Testing strategy on past data","Testing live","No testing","Gambling"],a:0,e:"Backtest before risking real money."}
+];
+const SET5=[
+{q:"What is smart money concept?",o:["Following retail","Following big banks/institutions","Gambling","Luck"],a:1,e:"Smart money moves market, retail follows."},
+{q:"What is Wyckoff accumulation?",o:["Selling fast","No phase","Big players buying quietly","Random"],a:2,e:"Accumulation = smart money buying low."},
+{q:"What is distribution phase?",o:["Buying","No phase","Holding","Big players selling to retail"],a:3,e:"Distribution = smart money selling high."},
+{q:"What is inducement?",o:["Fake move to trap traders","Real move","No trap","Profit"],a:0,e:"Inducement lures traders before reversal."},
+{q:"What is premium vs discount?",o:["Same","Premium = expensive, Discount = cheap price zone","No zone","Bank"],a:1,e:"Buy in discount, sell in premium."},
+{q:"What is kill zone?",o:["No time","Weekend","Best time to trade London/New York open","Midnight"],a:2,e:"Kill zones have high volume."},
+{q:"What is ICT concept?",o:["A broker","A coin","A bank","Inner Circle Trader strategy"],a:3,e:"ICT focuses on liquidity and structure."},
+{q:"What is optimal trade entry?",o:["Best entry in discount/premium","Worst entry","Random entry","No entry"],a:0,e:"OTE uses Fib to find best entry."},
+{q:"What is turtle soup?",o:["Food","Fake breakout of high/low to grab liquidity","No pattern","Profit"],a:1,e:"Turtle soup = liquidity grab at highs/lows."},
+{q:"What is breaker block?",o:["No block","A coin","Failed order block becomes support/resistance","A bank"],a:2,e:"Breaker blocks flip roles."},
+{q:"What is mitigation block?",o:["No block","A coin","A bank","Order block price returns to"],a:3,e:"Mitigation is where price may react."},
+{q:"What is daily bias?",o:["Direction you expect for the day","No bias","Weekly bias","Monthly bias"],a:0,e:"Trade with daily bias, not against it."},
+{q:"What is HTF to LTF?",o:["Low to high","High timeframe to low timeframe analysis","No analysis","Random"],a:1,e:"Start from HTF, then enter on LTF."},
+{q:"What is confluence?",o:["One signal","No signal","Multiple signals agreeing","Luck"],a:2,e:"Confluence = stronger setup."},
+{q:"What is trading psychology?",o:["No emotions","Gambling","Luck","Controlling emotions"],a:3,e:"Psychology is 80% of trading."},
+{q:"What is patience in trading?",o:["Waiting for A+ setup only","Trading always","No waiting","Gambling"],a:0,e:"Patience makes money, impatience loses it."},
+{q:"What is compounding?",o:["Withdrawing all","Growing account by reinvesting profit","No growth","Loss"],a:1,e:"Compounding grows small account slowly."},
+{q:"What is prop firm?",o:["A bank","A broker","Company gives capital to traders","A coin"],a:2,e:"Prop firm lets you trade big capital."},
+{q:"What is FTMO challenge?",o:["A coin","A bank","A broker","Test to get funded account"],a:3,e:"Pass challenge, get funded."},
+{q:"What is master trader rule?",o:["Protect capital first, profit second","Profit first","Risk all","No rule"],a:0,e:"Master trader protects capital always."}
+];
+  </script><script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+<script>
+const allSets={1:SET1,2:SET2,3:SET3,4:SET4,5:SET5};
+const validCodes={300:["FX300-01","FX300-02","FX300-03","FX300-04","FX300-05","FX300-06","FX300-07","FX300-08","FX300-09","FX300-10","FX300-11","FX300-12","FX300-13","FX300-14","FX300-15","FX300-16","FX300-17","FX300-18","FX300-19","FX300-20"],golive:["GOLIVE-01","GOLIVE-02","GOLIVE-03","GOLIVE-04","GOLIVE-05","GOLIVE-06","GOLIVE-07","GOLIVE-08","GOLIVE-09","GOLIVE-10","GOLIVE-11","GOLIVE-12","GOLIVE-13","GOLIVE-14","GOLIVE-15","GOLIVE-16","GOLIVE-17","GOLIVE-18","GOLIVE-19","GOLIVE-20"]};
+function showPage(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');updateUI();if(id=='chart'){setTimeout(()=>{loadRealTradingView(currentPair);},100);}window.scrollTo(0,0);}
+function updateUI(){
+document.getElementById('myCodeBadge').innerText='CODE: '+myCode;
+document.getElementById('myLink').innerText='https://fx.tiiny.site/?ref='+myCode;
+document.getElementById('profCode').value=myCode;
+document.getElementById('profName').value=localStorage.getItem('fxking_name')||'';
+document.getElementById('certName').innerText=localStorage.getItem('fxking_name')||'Your Name';
+let total=0;for(let i=1;i<=5;i++){let s=scores[i]||0;total+=s;document.getElementById('p'+i).innerText=s+'/20';}
+document.getElementById('progressText').innerText=total+' / 100 Done';
+document.getElementById('homeProgress').innerText=total+' / 100 Questions Done';
+document.getElementById('certScore').innerText=total==100?'All 5 Sets Completed - Master Trader!':total+' / 100 Completed';
+document.getElementById('homeBalance').innerText='$'+demoBalance.toFixed(2);
+if(scores[5]!==undefined){document.getElementById('goliveLocked').classList.add('hidden');document.getElementById('goliveUnlocked').classList.remove('hidden');}
+for(let i=3;i<=5;i++){
+let unlockBtn=document.getElementById('unlockBtn'+i);let startBtn=document.getElementById('startBtn'+i);let statusEl=document.getElementById('set'+i+'Status');
+if(unlocked[i]){if(unlockBtn)unlockBtn.classList.add('hidden');if(startBtn)startBtn.classList.remove('hidden');if(statusEl)statusEl.innerText='Unlocked ✅ - Tap Start';}
+else{if(unlockBtn)unlockBtn.classList.remove('hidden');if(startBtn)startBtn.classList.add('hidden');if(statusEl)statusEl.innerText='Locked - Pay N300 Once To Unlock SET 3+4+5';}
+}
+updateDemoUI();updateHistoryUI();
+}
+function copyLink(){navigator.clipboard.writeText('https://fx.tiiny.site/?ref='+myCode);alert('Link copied!');}
+function copyText(txt,label){navigator.clipboard.writeText(txt);alert(label+' Copied: '+txt);}
+function saveProfile(){let n=document.getElementById('profName').value;localStorage.setItem('fxking_name',n);alert('Profile saved!');updateUI();}
+function contactAgent(msg){window.open('https://wa.me/2349114743272?text='+encodeURIComponent(msg+' | My Code: '+myCode),'_blank');}
+function sendReferral(){let n=document.getElementById('rName').value,b=document.getElementById('rBank').value,a=document.getElementById('rAccNo').value,an=document.getElementById('rAccName').value,p=document.getElementById('rPalm').value,c=document.getElementById('rCount').value;if(!n||!b||!a||!an){alert('Fill Full Name, Bank Name, Account Number, Account Name');return;}let msg='REFERRAL WITHDRAWAL\nName: '+n+'\nBank: '+b+'\nAccount No: '+a+'\nAccount Name: '+an+'\nPalmPay Optional: '+p+'\nFriends Paid: '+c+'\nMy Code: '+myCode;window.open('https://wa.me/2349114743272?text='+encodeURIComponent(msg),'_blank');}
+function openPayPopup(set){currentPaySet=set;let title='',price='';if(set==99){title='Go Live With Mentor - N5000';price='N5000';}else{title='Unlock SET 3 + SET 4 + SET 5 - N300 ONCE';price='N300';}document.getElementById('popupTitle').innerText=title;document.getElementById('popupPrice').innerText=price;document.getElementById('popupCodeInput').value='';document.getElementById('payPopup').classList.add('show');}
+function closePayPopup(){document.getElementById('payPopup').classList.remove('show');}
+function sendPaymentScreenshot(){let label=currentPaySet==99?'Go Live N5000':'SET 3+4+5 N300 - Get SET 3 + SET 4 + SET 5';let msg='Hello Agent, I have paid for '+label+'. Here is my payment screenshot. My Code: '+myCode+'. Please send my CODE.';window.open('https://wa.me/2349114743272?text='+encodeURIComponent(msg),'_blank');}
+function submitPopupCode(){let c=document.getElementById('popupCodeInput').value.trim().toUpperCase();if(!c){alert('Enter your CODE first. Agent sends it on WhatsApp in 10-15 mins.');return;}if(currentPaySet==99){if(validCodes.golive.includes(c)){document.getElementById('goliveCode').value=c;unlockGoLive();closePayPopup();}else{alert('Invalid GOLIVE code. Send screenshot to agent first.');}return;}if(validCodes[300].includes(c)){unlocked[3]=true;unlocked[4]=true;unlocked[5]=true;localStorage.setItem('fxking_unlocked',JSON.stringify(unlocked));alert('✅ SET 3 + 4 + 5 Unlocked!');closePayPopup();updateUI();showPage('lessons');return;}alert('Invalid code. Tap green WhatsApp button and send your screenshot to agent.');}
+function unlockGoLive(){let c=document.getElementById('goliveCode').value.trim().toUpperCase();if(validCodes.golive.includes(c)){document.getElementById('goliveContent').classList.remove('hidden');alert('Go Live Unlocked! Agent will contact you.');}else{alert('Invalid GOLIVE code.');}}
+function startSet(set){if(!unlocked[set]){alert('This SET is locked. Pay N300 once to unlock SET 3+4+5.');openPayPopup(set);return;}currentSet=set;qIndex=0;setScore=0;showQuestion();}
+function shuffleOptions(q){let arr=q.o.map((text,idx)=>({text:text,isCorrect:idx===q.a}));for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));let tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;}currentOptions=arr.map(x=>x.text);currentCorrect=arr.findIndex(x=>x.isCorrect);}
+function showQuestion(){let qs=allSets[currentSet];let q=qs[qIndex];shuffleOptions(q);let html='<div class="qbox"><h3>SET '+currentSet+' - Question '+(qIndex+1)+' / 20</h3><p style="margin:10px 0;font-size:16px">'+q.q+'</p>';currentOptions.forEach((opt,i)=>{html+='<div class="opt" onclick="answer('+i+',this)">'+opt+'</div>';});html+='<div class="explain" id="exp"></div><button class="btn hidden" id="nextBtn" onclick="nextQ()">Next →</button></div>';document.getElementById('quizArea').innerHTML=html;document.getElementById('quizArea').scrollIntoView({behavior:'smooth'});}
+function answer(i,el){let qs=allSets[currentSet];let q=qs[qIndex];let opts=document.querySelectorAll('.opt');if(i===currentCorrect){el.style.background='#00ff88';el.style.color='#000';setScore++;}else{el.style.background='#ff5a5a';opts[currentCorrect].style.background='#00ff88';opts[currentCorrect].style.color='#000';}let exp=document.getElementById('exp');exp.style.display='block';exp.innerHTML='<b>Teacher Explains:</b><br>'+q.e+'<br><br><b>'+(i===currentCorrect?'✅ Correct!':'❌ Wrong. Correct answer: '+currentOptions[currentCorrect])+'</b>';document.getElementById('nextBtn').classList.remove('hidden');opts.forEach(o=>o.style.pointerEvents='none');}
+function nextQ(){qIndex++;if(qIndex>=20){finishSet();}else{showQuestion();}}
+function finishSet(){scores[currentSet]=setScore;localStorage.setItem('fxking_scores',JSON.stringify(scores));let advice=setScore>=16?'Excellent! You are ready for next SET.':setScore>=10?'Good! Revise and try again to get higher.':'Keep practicing. Re-read lessons and try again.';let html='<div class="scorebox"><p>SET '+currentSet+' RESULT</p><b>'+setScore+' / 20</b><p>'+advice+'</p></div><button class="btn" onclick="showPage(\'lessons\')">Back To Lessons</button>';if(currentSet==5){html+='<div class="card"><h3>🎉 You Finished SET 5!</h3><p>Go Live With Mentor is now unlocked! Mentor teaches directly live, real charts, real trades, gain more experience. Price N5000.</p><button class="btn" onclick="showPage(\'golive\')">Go To Go Live</button></div>';}document.getElementById('quizArea').innerHTML=html;updateUI();}
+function downloadCert(){alert('Screenshot this Certificate to save it. Name: '+(localStorage.getItem('fxking_name')||'Your Name'));}
+function getTVSymbol(pair){
+if(pair=="EUR/USD") return "OANDA:EURUSD";
+if(pair=="GBP/USD") return "OANDA:GBPUSD";
+if(pair=="USD/JPY") return "OANDA:USDJPY";
+if(pair=="XAU/USD") return "OANDA:XAUUSD";
+if(pair=="BTC/USD") return "BINANCE:BTCUSDT";
+if(pair=="GBP/JPY") return "OANDA:GBPJPY";
+if(pair=="USD/CHF") return "OANDA:USDCHF";
+if(pair=="AUD/USD") return "OANDA:AUDUSD";
+if(pair=="EUR/GBP") return "OANDA:EURGBP";
+return "OANDA:EURUSD";
+}
+function loadRealTradingView(pair){
+let el=document.getElementById('tradingview_chart');if(!el)return;
+el.innerHTML='';
+try{
+new TradingView.widget({
+"autosize": true,
+"symbol": getTVSymbol(pair),
+"interval": "15",
+"timezone": "Africa/Lagos",
+"theme": "dark",
+"style": "1",
+"locale": "en",
+"toolbar_bg": "#131722",
+"enable_publishing": false,
+"hide_top_toolbar": false,
+"hide_side_toolbar": false,
+"allow_symbol_change": true,
+"save_image": false,
+"container_id": "tradingview_chart"
+});
+}catch(e){el.innerHTML='<p style="padding:20px;text-align:center">Loading Real TradingView... Please check internet. If it does not load, refresh page.</p>';}
+}
+function changePair(){currentPair=document.getElementById('pairSelect').value;document.getElementById('chartPairName').innerText=currentPair;loadRealTradingView(currentPair);}
+let isFullscreen=false;
+function toggleFullscreenChart(){
+let wrap=document.getElementById('chartWrap');
+let btn=document.getElementById('exitFullscreenBtn');
+let chart=document.getElementById('tradingview_chart');
+isFullscreen=!isFullscreen;
+if(isFullscreen){
+wrap.style.position='fixed';wrap.style.top='0';wrap.style.left='0';wrap.style.right='0';wrap.style.bottom='0';wrap.style.zIndex='99999';wrap.style.borderRadius='0';
+chart.style.height='calc(100vh - 50px)';
+btn.style.display='block';
+document.body.style.overflow='hidden';
+setTimeout(()=>{loadRealTradingView(currentPair);},200);
+}else{
+wrap.style.position='relative';wrap.style.top='';wrap.style.left='';wrap.style.right='';wrap.style.bottom='';wrap.style.zIndex='';wrap.style.borderRadius='12px';
+chart.style.height='450px';
+btn.style.display='none';
+document.body.style.overflow='';
+setTimeout(()=>{loadRealTradingView(currentPair);},200);
+}
+}
+function zoomTV(dir){
+let chart=document.getElementById('tradingview_chart');
+let evt=new WheelEvent('wheel',{deltaY:dir>0?-100:100,bubbles:true});
+chart.dispatchEvent(evt);
+alert(dir>0?'Zoom In: Pinch out with 2 fingers. In Fullscreen it zooms fully.':'Zoom Out: Pinch in with 2 fingers. In Fullscreen it zooms fully.');
+}
+function resetTVZoom(){loadRealTradingView(currentPair);alert('Zoom Reset - Chart reloaded.');}
+setInterval(()=>{
+let old=chartPrices[currentPair];
+let change=(Math.random()-0.48)*0.0012;
+chartPrices[currentPair]+=change;
+let cur=chartPrices[currentPair];
+let el=document.getElementById('pairPrice');if(el)el.innerText=cur.toFixed(currentPair.includes('JPY')?2:currentPair.includes('XAU')||currentPair.includes('BTC')?2:4);
+let ch=document.getElementById('pairChange');if(ch){let pct=((cur-old)/old*100).toFixed(3);ch.innerText=(change>=0?'▲ +':'▼ ')+pct+'%';ch.style.color=change>=0?'#00ff88':'#ff5a5a';}
+let bp=document.getElementById('buyPrice');if(bp)bp.innerText='@ '+cur.toFixed(4);
+let sp=document.getElementById('sellPrice');if(sp)sp.innerText='@ '+cur.toFixed(4);
+updateDemoUI();
+},1500);
+function demoDeposit(){let amt=prompt('Demo Deposit - How much demo money to add? (e.g. 5000)');if(!amt)return;let v=parseFloat(amt);if(isNaN(v)||v<=0){alert('Enter valid amount');return;}demoBalance+=v;localStorage.setItem('fxking_demo_bal',demoBalance);alert('✅ Demo Deposit Successful! +$'+v.toFixed(2)+' added to your Demo Account.');updateUI();}
+function demoWithdraw(){let amt=prompt('Demo Withdraw - How much demo money to withdraw? Current: $'+demoBalance.toFixed(2));if(!amt)return;let v=parseFloat(amt);if(isNaN(v)||v<=0){alert('Enter valid amount');return;}if(v>demoBalance){alert('You cannot withdraw more than your balance.');return;}demoBalance-=v;localStorage.setItem('fxking_demo_bal',demoBalance);alert('✅ Demo Withdraw Successful! -$'+v.toFixed(2)+' removed. This is demo practice only.');updateUI();}
+function placeTrade(type){let lot=parseFloat(document.getElementById('lotSelect').value);let price=chartPrices[currentPair];let trade={pair:currentPair,type:type,lot:lot,entry:price,time:new Date().toLocaleTimeString()};demoTrades.push(trade);localStorage.setItem('fxking_demo_trades',JSON.stringify(demoTrades));alert('✅ '+type+' '+lot+' lot '+currentPair+' at '+price.toFixed(4)+' - Demo Trade Opened! Watch profit move.');updateDemoUI();}
+function closeTrade(idx){let t=demoTrades[idx];let cur=chartPrices[t.pair]||chartPrices[currentPair];let profit=0;if(t.type=='BUY')profit=(cur-t.entry)*t.lot*100;else profit=(t.entry-cur)*t.lot*100;demoBalance+=profit;localStorage.setItem('fxking_demo_bal',demoBalance);let hist={pair:t.pair,type:t.type,lot:t.lot,entry:t.entry,exit:cur,profit:profit,date:new Date().toLocaleString()};tradeHistory.unshift(hist);localStorage.setItem('fxking_trade_history',JSON.stringify(tradeHistory));demoTrades.splice(idx,1);localStorage.setItem('fxking_demo_trades',JSON.stringify(demoTrades));alert((profit>=0?'✅ Profit ':'❌ Loss ')+'$'+profit.toFixed(2)+' - Trade Closed. Saved to History. Balance updated.');updateUI();}
+function updateHistoryUI(){let el=document.getElementById('tradeHistory');if(!el)return;if(tradeHistory.length==0){el.innerHTML='No closed trades yet. Close a trade to see it here.';let s=document.getElementById('historyStats');if(s)s.innerText='';return;}let h='';tradeHistory.forEach((tr)=>{let color=tr.profit>=0?'#00ff88':'#ff5a5a';let emoji=tr.profit>=0?'🟢':'🔴';h+='<div style="background:#0f1730;padding:10px;border-radius:10px;margin:6px 0;font-size:13px"><b>'+emoji+' '+tr.type+' '+tr.lot+' lot '+tr.pair+'</b><br>Entry: '+tr.entry.toFixed(4)+' → Exit: '+tr.exit.toFixed(4)+'<br>Profit: <b style="color:'+color+'">$'+tr.profit.toFixed(2)+'</b> | '+tr.date+'</div>';});el.innerHTML=h;}
+function clearHistory(){if(!confirm('Clear all trade history?'))return;tradeHistory=[];localStorage.setItem('fxking_trade_history',JSON.stringify(tradeHistory));updateHistoryUI();alert('History cleared.');}
+function showHistoryStats(){if(tradeHistory.length==0){alert('No history yet.');return;}let wins=tradeHistory.filter(t=>t.profit>=0).length;let losses=tradeHistory.length-wins;let totalProfit=tradeHistory.reduce((s,t)=>s+t.profit,0);let winRate=Math.round(wins/tradeHistory.length*100);document.getElementById('historyStats').innerText='📊 Stats: '+tradeHistory.length+' Trades | Wins: '+wins+' | Losses: '+losses+' | Win Rate: '+winRate+'% | Total Profit: $'+totalProfit.toFixed(2);}
+function updateDemoUI(){
+let float=0;demoTrades.forEach(t=>{let cur=chartPrices[t.pair]||chartPrices[currentPair];let p=t.type=='BUY'?(cur-t.entry)*t.lot*100:(t.entry-cur)*t.lot*100;float+=p;});
+let balEl=document.getElementById('demoBalance');if(balEl)balEl.innerText='$'+demoBalance.toFixed(2);
+let eqEl=document.getElementById('demoEquity');if(eqEl)eqEl.innerText='$'+(demoBalance+float).toFixed(2);
+let flEl=document.getElementById('demoFloat');if(flEl){flEl.innerText='$'+float.toFixed(2);flEl.style.color=float>=0?'#00ff88':'#ff5a5a';}
+let ot=document.getElementById('openTrades');if(ot){if(demoTrades.length==0){ot.innerHTML='No open trades yet. Tap BUY or SELL to practice.';}else{let h='';demoTrades.forEach((t,i)=>{let cur=chartPrices[t.pair]||chartPrices[currentPair];let p=t.type=='BUY'?(cur-t.entry)*t.lot*100:(t.entry-cur)*t.lot*100;h+='<div style="background:#0f1730;padding:10px;border-radius:10px;margin:6px 0"><b>'+t.type+' '+t.lot+' lot '+t.pair+'</b><br>Entry: '+t.entry.toFixed(4)+' | Now: '+cur.toFixed(4)+'<br>Profit: <b style="color:'+(p>=0?'#00ff88':'#ff5a5a')+'">$'+p.toFixed(2)+'</b><br><button class="btn" style="padding:8px;margin-top:6px" onclick="closeTrade('+i+')">Close Trade</button></div>';});ot.innerHTML=h;}}
+}
+updateUI();
+setTimeout(()=>{loadRealTradingView(currentPair);},500);
+</script>
+</body>
+</html>
